@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Your Digital Footprint is an application for managing your digital presence and online activities.">
+      <meta name="keywords" content="Your Digital Footprint, digital presence, online activities, analytics, privacy, monitoring, tracking, digital footprint management, online reputation, social media, data privacy, digital identity, web analytics, digital footprint analysis, online security, digital footprint tracking, personal data management, online visibility, digital footprint insights, digital footprint monitoring, online footprint analysis, digital footprint tools, digital footprint solutions, digital footprint services, digital footprint software, digital footprint platform, digital footprint application, about, team, development team, testimonials, user feedback, user reviews, project information, company information, digital footprint tracker, online presence management, digital identity management">
+      <title>Deep Dive | Your Digital Footprint</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+      <link rel="stylesheet" href="styles.css">
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+   </head>
+   <body>
+      <header class="sticky-top">
+         <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main Navigation">
+            <div class="container-fluid">
+               <a class="navbar-brand fw-bold" href="index.html" aria-label="Your Digital Footprint Home">
+                  <span class="p-1 px-2 bg-primary rounded me-2">&#128099;</span>Your Digital Footprint
+               </a>
+
+               <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#globalNavbar" aria-controls="globalNavbar" aria-expanded="false" aria-label="Toggle main menu navigation dropdown">
+                  <span class="navbar-toggler-icon"></span>
+               </button>
+
+               <div class="collapse navbar-collapse" id="globalNavbar">
+                  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                     <li class="nav-item"><a class="nav-link active" href="deepdive.html" aria-current="page">Deep Dive</a></li>
+                     <li class="nav-item"><a class="nav-link" href="cleanup.html">Cleanup</a></li>
+                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                     <li class="nav-item">
+                        <button id="darkModeToggle" class="btn btn-outline-light btn-sm ms-3">
+                           <i class="bi bi-moon"></i> Toggle Theme
+                        </button>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+         </nav>
+      </header>
+
+<div class="container mt-5">
+         <div class="row justify-content-center">
+            <div class="col-lg-10">
+               
+               <div class="card shadow-sm border-0 mb-4 bg-light">
+                  <div class="card-body p-4">
+                     <h2 class="fw-bold mb-2"><i class="bi bi-radar text-danger"></i>Footprint Scanner</h2>
+                     <p class="text-muted">Enter a target identity point to query exposed databases, active dark-web markets, and metadata aggregators.</p>
+                     
+                     <form id="scannerForm" class="row g-3 mt-2">
+                        <!--input field for email or social handle -->
+                        <div class="col-md-5">
+                           <label for="scanInput" class="form-label fw-bold">Email Address or Social Handle</label>
+                           <div class="input-group">
+                              <span class="input-group-text bg-secondary text-white"><i class="bi bi-person-bounding-box"></i></span>
+                              <input type="text" id="scanInput" class="form-control" placeholder="e.g. alex_smith@gmail.com or @alex_dev" required />
+                           </div>
+                        </div>
+                        <!--drop-down field for scan type selection using <select>-->
+                        <div class="col-md-4">
+                           <label for="scanType" class="form-label fw-bold">Primary Scanning Domain</label>
+                           <select id="scanType" class="form-select">
+                              <option value="all">Full Profile Mapping</option>
+                              <option value="breach">Credential Leaks & Dark Web Only</option>
+                              <option value="broker">Data Broker Availability Check</option>
+                           </select>
+                        </div>
+                        <!--submit button-->
+                        <div class="col-md-3 d-flex align-items-end">
+                           <button type="submit" id="startScanBtn" class="btn btn-danger w-100 fw-bold py-2">
+                              <i class="bi bi-terminal"></i> Initialize Scan
+                           </button>
+                        </div>
+                     </form>
+                  </div>
+               </div>
+
+               <div id="liveConsoleSection" class="card shadow border-0 mb-4 bg-dark text-white" hidden>
+                  <!-- hidden prevent the user from seeing this box before they initiate a scan -->
+                  <div class="card-header bg-dark border-secondary d-flex justify-content-between align-items-center">
+                     <span class="text-warning fw-bold"><i class="bi bi-cpu-fill spin-icon"></i> Live Scanner Pipeline Console</span>
+                     <span class="badge bg-danger" id="scanStatusIndicator">Analyzing Targets...</span>
+                  </div>
+                  <div class="card-body">
+                     <div class="progress mb-3" style="height: 6px;">
+                        <!--Animated Bootstrap progress bar-->
+                        <div id="scanProgressBar" class="progress-bar bg-danger progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div><!--Javascript will gradually increase this number-->
+                     </div>
+                     <div id="terminalLog" class="terminal-box"></div>
+                  </div> <!--the terminal log will be populated by javascript-->
+               </div>
+
+               <div id="resultsDashboard" class="row g-4" hidden> <!--Hidden until the sloading bar finishes-->
+                  <div class="col-md-4">
+                     <div class="card text-white bg-dark shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                           <i class="bi bi-geo-alt-fill text-danger display-3 mb-2"></i>
+                           <h5 class="fw-bold">Captured Metadata</h5>
+                           <hr class="border-secondary">
+                           <p class="mb-1 text-muted small">Public Tracker IP</p>
+                           <p class="fw-bold text-info fs-5" id="lblCapturedIP">Fetching...</p>
+                           <p class="mb-1 text-muted small">Origin Location</p>
+                           <p class="fw-bold" id="lblCapturedGeo">Detecting Geo...</p>
+                           <p class="mb-1 text-muted small">ISP Carrier Platform</p>
+                           <p class="small text-warning" id="lblCapturedISP">Processing Network...</p>
+                        </div> <!-- the label elements are placeholders for javascrpt to find and replace-->
+                     </div>
+                  </div>
+
+                  <div class="col-md-8">
+                     <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4">
+                           <div class="d-flex justify-content-between align-items-center mb-3">
+                              <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-exclamation-triangle-fill text-warning"></i> Threat Intelligence Summary</h4>
+                              <span class="badge bg-danger p-2 fs-6" id="lblRiskLevel">Critical Risk</span>
+                           </div>
+                           <div id="vulnerabilityContainer">
+                              </div> <!--this container will be filled by javascript-->
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+            </div>
+         </div>
+      </div>
+
+      <footer class="bg-dark text-white pt-4 pb-2 mt-5 px-3 px-md-5" aria-label="Application Footnote Info">
+         <div class="row align-items-center g-3">
+            <div class="col-md-4 text-center text-md-start">
+               <span class="fw-bold fs-5 text-primary">Digital Footprint Tracker</span>
+               <p class="small text-white mb-0">Monitoring your online presence and activities.</p>
+            </div>
+            <div class="col-md-4 text-center">
+               <p class="small text-white mb-1">Contact: <a href="mailto:support@digitalfootprint.com" class="text-decoration-none text-white">support@digitalfootprint.com</a></p>
+               <p class="small text-white">Corporate HQ: 100 Innovation Way, Tech District</p>
+            </div>
+            <div class="col-md-4 text-center text-md-end">
+               <div class="d-flex justify-content-center justify-content-md-end gap-3 fs-5">
+                  <a href="https://github.com" target="_blank" rel="noopener" class="text-white text-decoration-none" aria-label="Visit our enterprise repository on GitHub"><i class="bi bi-github"></i></a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener" class="text-white text-decoration-none" aria-label="Follow corporate professional profiles on LinkedIn"><i class="bi bi-linkedin"></i></a>
+               </div>
+            </div>
+            <hr class="border-secondary my-3">
+            <div class="text-center">
+               <p class="small text-white mb-0">&copy; 2026 Digital Footprint Tracker Corp. All rights reserved globally.</p>
+            </div>
+         </div>
+      </footer>
+      <script src="global.js" defer></script>
+      <script src="deepdive.js" defer></script>
+   </body>
+</html>

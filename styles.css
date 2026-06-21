@@ -1,0 +1,221 @@
+/*The light mode default*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0px;
+    background: #f4f7fb;
+    color: #222;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+/*Forms styling*/
+main .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05); 
+}
+
+label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 600;
+}
+
+input[type="text"], 
+input[type="date"], 
+textarea, 
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccd0da;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    color: #222222;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Buttons layout */
+button, .btn-custom-style {
+    margin-top: 18px;
+    padding: 12px 20px;
+    border: none;
+    background: #2d8cff;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #1c6fe5;
+}
+
+/* Dashboard records output */
+.result {
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid #d7dde6;
+    border-radius: 10px;
+    background: #f8fbff;
+}
+
+.result h2 {
+    margin-top: 0;
+}
+
+/* Framework navigation */
+.navbar {
+    padding: 0.5rem 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Risk Indicators */
+.risk-high {
+    color: #b71c1c;
+    font-weight: bold;
+}
+
+.risk-medium {
+    color: #f57f17;
+    font-weight: bold;
+}
+
+.risk-low {
+    color: #1b5e20;
+    font-weight: bold;
+}
+
+/* Dark mode settings triggered when dark mode is toggled*/
+body.bg-dark {
+    background: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+/* Form Element Theme Switches - Fixed to clean dark colors */
+body.bg-dark input[type="text"],
+body.bg-dark input[type="email"],
+body.bg-dark input[type="date"],
+body.bg-dark textarea,
+body.bg-dark select,
+body.bg-dark .form-control {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #444444 !important;
+}
+
+/* Card, Result, and Content Block Containers */
+body.bg-dark main.container {
+    background: #1e1e1e !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+    border-radius: 10px !important;
+    padding: 24px !important;
+}
+
+body.bg-dark .result {
+    background: #2d2d2d !important;
+    border-color: #444444 !important;
+}
+
+body.bg-dark .list-group-item {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+body.bg-dark .text-muted {
+    color: #a0a0a0 !important;
+}
+
+/* Risk colors thatg show well in dark mode, reduce eye strain. */
+body.bg-dark .risk-high { color: #ff6b6b; }
+body.bg-dark .risk-medium { color: #ffd166; }
+body.bg-dark .risk-low { color: #06d6a0; }
+
+/* Responsiveness Enhancements (Table Scrolling & Layout Adjustments) */
+.table-responsive {
+    overflow-x: auto;
+    width: 100%;
+}
+/* applied if the screen size is small*/
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+        margin: 10px;
+    }
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    footer .row {
+        text-align: center;
+    }
+}
+
+/* Custom Terminal UI styling for the Live Pipeline Console */
+.terminal-box {
+    background-color: #0d1117;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 15px;
+    border-radius: 6px;
+    height: 200px;
+    overflow-y: auto;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+}
+
+/* GLOBAL DARK MODE COMPONENT & UTILITY OVERRIDES */
+
+/* Force all Bootstrap Cards to turn dark and crisp */
+body.bg-dark .card {
+    background-color: #2d2d2d !important;
+    border: 1px solid #444444 !important;
+}
+
+/* Override hardcoded elements inside cards or form grids */
+body.bg-dark .card,
+body.bg-dark .card p,
+body.bg-dark .card ol,
+body.bg-dark .card ul {
+    color: #e2e8f0 !important;
+}
+
+/* Fix stubborn Bootstrap light background*/
+body.bg-dark .bg-light,
+body.bg-dark .bg-body-tertiary {
+    background-color: #2d2d2d !important;
+}
+
+/* Ensure all titles and structural text inside components stay pure white */
+body.bg-dark .card-title,
+body.bg-dark h1, body.bg-dark h2, body.bg-dark h3, 
+body.bg-dark h4, body.bg-dark h5, body.bg-dark h6 {
+    color: #ffffff !important;
+}
+
+/* Ensure ,light text in dark mode */
+body.bg-dark .text-dark {
+    color: #ffffff !important;
+}
+
+body.bg-dark .text-secondary {
+    color: #cbd5e1 !important;
+}
+
+/* Keep interactive placeholder text visible inside dark inputs */
+body.bg-dark ::placeholder {
+    color: #888888 !important;
+    opacity: 1;
+}

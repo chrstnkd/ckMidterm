@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Your Digital Footprint is an application for managing your digital presence and online activities.">
+      <meta name="keywords" content="Your Digital Footprint, digital presence, online activities, analytics, privacy, monitoring, tracking, digital footprint management, online reputation, social media, data privacy, digital identity, web analytics, digital footprint analysis, online security, digital footprint tracking, personal data management, online visibility, digital footprint insights, digital footprint monitoring, online footprint analysis, digital footprint tools, digital footprint solutions, digital footprint services, digital footprint software, digital footprint platform, digital footprint application, about, team, development team, testimonials, user feedback, user reviews, project information, company information, digital footprint tracker, online presence management, digital identity management">
+      <title>Cleanup | Digital Footprint Tracker</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+      <link rel="stylesheet" href="styles.css">
+   </head>
+   <body>
+      <header class="sticky-top">
+         <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main Navigation">
+            <div class="container-fluid">
+               <a class="navbar-brand fw-bold" href="index.html" aria-label="Digital Footprint Tracker Home">
+                  <span class="p-1 px-2 bg-primary rounded me-2">&#128099;</span>Your Digital Footprint
+               </a>
+
+               <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#globalNavbar" aria-controls="globalNavbar" aria-expanded="false" aria-label="Toggle main menu navigation dropdown">
+                  <span class="navbar-toggler-icon"></span>
+               </button>
+
+               <div class="collapse navbar-collapse" id="globalNavbar">
+                  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                     <li class="nav-item"><a class="nav-link" href="deepdive.html">Deep Dive</a></li>
+                     <li class="nav-item"><a class="nav-link active" href="cleanup.html" aria-current="page">Cleanup</a></li>
+                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                     <li class="nav-item">
+                        <button id="darkModeToggle" class="btn btn-outline-light btn-sm ms-3">
+                           <i class="bi bi-moon"></i> Toggle Theme
+                        </button>
+                     </li>
+                  </ul>                     
+               </div>
+            </div>
+         </nav>
+      </header>
+      <div class="container mt-5">
+         <div class="p-4 mb-4 bg-light rounded-3">
+            <h1>Digital Footprint Privacy Audit</h1>
+            <p class="lead">Select the platforms where you have an active presence. The tool will instantly generate your personalized, step-by-step privacy lockdown and data deletion guide.</p>
+         </div>
+
+         <div class="row">
+            <div class="col-md-4">
+               <div class="card p-3 shadow-sm mb-4">
+                  <h4 class="mb-3"><i class="bi bi-shield-check text-primary"></i> Select Targets</h4>
+                  <form id="auditForm">
+                     <div class="form-check mb-2">
+                        <input class="form-check-input platform-check" type="checkbox" value="google" id="chkGoogle">
+                        <label class="form-check-label fw-bold" for="#chkGoogle">Google & YouTube</label>
+                     </div>
+                     <div class="form-check mb-2">
+                        <input class="form-check-input platform-check" type="checkbox" value="meta" id="chkMeta">
+                        <label class="form-check-label fw-bold" for="#chkMeta">Meta (Facebook & IG)</label>
+                     </div>
+                     <div class="form-check mb-2">
+                        <input class="form-check-input platform-check" type="checkbox" value="databrokers" id="chkBrokers">
+                        <label class="form-check-label fw-bold" for="#chkBrokers">People-Search Sites</label>
+                     </div>
+                     <div class="form-check mb-3">
+                        <input class="form-check-input platform-check" type="checkbox" value="linkedin" id="chkLinkedin">
+                        <label class="form-check-label fw-bold" for="#chkLinkedin">LinkedIn</label>
+                     </div>
+                  </form>
+               </div>
+            </div>
+
+            <div class="col-md-8">
+               <div class="card p-4 shadow-sm">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                     <h4><i class="bi bi-list-task text-success"></i> Your Custom Cleanup Guide</h4>
+                  </div>
+                  <hr>
+                  <div id="instructionsContainer">
+                     <div class="text-center text-muted py-5">
+                        <i class="bi bi-arrow-left-circle display-4 mb-3 d-block text-secondary"></i>
+                        Select one or more platforms on the left to generate actionable privacy steps.
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <footer class="bg-dark text-white pt-4 pb-2 mt-5 px-3 px-md-5" aria-label="Application Footnote Info">
+         <div class="row align-items-center g-3">
+            <div class="col-md-4 text-center text-md-start">
+               <span class="fw-bold fs-5 text-primary">Digital Footprint Tracker</span>
+               <p class="small text-white mb-0">Monitoring your online presence and activities.</p>
+            </div>
+            <div class="col-md-4 text-center">
+               <p class="small text-white mb-1">Contact: <a href="mailto:support@digitalfootprint.com" class="text-decoration-none text-white">support@digitalfootprint.com</a></p>
+               <p class="small text-white">Corporate HQ: 100 Innovation Way, Tech District</p>
+            </div>
+            <div class="col-md-4 text-center text-md-end">
+               <div class="d-flex justify-content-center justify-content-md-end gap-3 fs-5">
+                  <a href="https://github.com" target="_blank" rel="noopener" class="text-white text-decoration-none" aria-label="Visit our enterprise repository on GitHub"><i class="bi bi-github"></i></a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener" class="text-white text-decoration-none" aria-label="Follow corporate professional profiles on LinkedIn"><i class="bi bi-linkedin"></i></a>
+               </div>
+            </div>
+               <hr class="border-secondary my-3">
+            <div class="text-center">
+               <p class="small text-white mb-0">&copy; 2026 Digital Footprint Tracker Corp. All rights reserved globally.</p>
+            </div>
+         </div>
+      </footer>
+      <script src="cleanup.js" defer></script>
+      <script src="global.js" defer></script>
+   </body>
+</html>
