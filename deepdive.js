@@ -69,56 +69,96 @@ scannerForm.addEventListener('submit', function(e) {
         lblCapturedGeo.textContent = `${userNetworkState.city}, ${userNetworkState.country}`;
         lblCapturedISP.textContent = userNetworkState.org;
 
+        const resultsCard = document.querySelector('#resultsCard');
+        if (resultsCard) {
+            resultsCard.removeAttribute('hidden');
+        }
+
+        resultsDashboard.hidden = false;
+
         //Shows predefined result, same for all emails and for all other formats. 
         const isEmail = inputVal.includes('@') && inputVal.includes('.');
-        
         let simulatedRisk = 'High Risk';
-        lblRiskLevel.className = 'badge bg-danger p-2 fs-6';
-        
-        let htmlVulnerabilities = '';
+
+       function displayThreat(threatName,   threatDescription, alertType = "warning") {
+            const card = document.createElement('div');
+
+            card.className =
+            `alert alert-${alertType} d-flex justify-content-between align-items-center mb-3`;
+
+            const content = document.createElement('div');
+            content.innerHTML = `
+                <strong>${threatName}</strong><br>
+            ${threatDescription}
+            `;
+            const actionArea = document.createElement('div');
+            actionArea.className = "d-flex gap-2 mt-2";
+
+            const dateInput = document.createElement('input');
+            dateInput.type = "date";
+            dateInput.className = "form-control form-control-sm w-auto";
+            dateInput.value = new Date().toISOString().split('T')[0]; // Default to today
+
+            const btn = document.createElement('button');
+            btn.className = "btn btn-sm btn-dark";
+            btn.textContent = "+ Add to Tasks";
+
+            btn.addEventListener('click', () => {
+                window.addSecurityTask(threatName, threatDescription, dateInput.value);
+            });
+
+            actionArea.appendChild(dateInput);
+            card.appendChild(actionArea);
+            card.appendChild(content);
+            actionArea.appendChild(btn);
+
+            vulnerabilityContainer.appendChild(card);
+            }
+
+        // Clear old results
+        vulnerabilityContainer.innerHTML = '';
 
         if (isEmail) {
-            htmlVulnerabilities = `
-                <div class="alert alert-danger d-flex align-items-center mb-3">
-                    <i class="bi bi-shield-slash-fill fs-4 me-3"></i>
-                    <div>
-                        <strong>Credential Threat Leaks Detected:</strong> This email was identified in 3 critical data breaches, exposing old historical crypt hashes, hashed security answers, and plaintext tracking logs.
-                    </div>
-                </div>
-                <div class="alert alert-warning d-flex align-items-center mb-3">
-                    <i class="bi bi-eye-fill fs-4 me-3"></i>
-                    <div>
-                        <strong>Data Broker Profiling Tracker:</strong> Aggregation algorithms link this email entity profile directly to physical records, marketing groups, and associated relative tracking profiles.
-                    </div>
-                </div>
-            `;
+            lblRiskLevel.className = 'badge bg-danger p-2 fs-6';
+
+            displayThreat(
+                'Credential Leak',
+                'This email was identified in 3 critical data breaches exposing historical credentials.',
+                'danger'
+            );
+
+            displayThreat(
+                'Data Broker Profiling',
+                'This email is associated with multiple data broker profiles and marketing datasets.',
+                'warning'
+            );
+
         } else {
             simulatedRisk = 'Moderate Risk';
+
             lblRiskLevel.className = 'badge bg-warning text-dark p-2 fs-6';
-            htmlVulnerabilities = `
-                <div class="alert alert-warning d-flex align-items-center mb-3">
-                    <i class="bi bi-globe2 fs-4 me-3"></i>
-                    <div>
-                        <strong>Profile Footprint Traceable:</strong> The handle <strong>${inputVal}</strong> is indexed across 5 separate platforms. At least two registries (e.g., public forums, historical developer code repos) maintain active public discovery settings.
-                    </div>
-                </div>
-                <div class="alert alert-info d-flex align-items-center mb-3">
-                    <i class="bi bi-info-circle-fill fs-4 me-3"></i>
-                    <div>
-                        <strong>Metadata Recommendation:</strong> No explicit direct critical account breach passwords tied to this handle pattern were discovered in global cleartext indexes this loop.
-                    </div>
-                </div>
-            `;
+
+            displayThreat(
+                'Profile Footprint Traceable',
+                `The handle ${inputVal} is indexed across multiple public platforms.`,
+                'warning'
+            );
+
+            displayThreat(
+                'Metadata Recommendation',
+                'No direct credential leaks were discovered, but public exposure remains significant.',
+                'info'
+            );
         }
+
+        // Set risk label after determining risk
+        lblRiskLevel.textContent = simulatedRisk;
         //set risk label and resulting vulnerabilities to dashboard
         lblRiskLevel.textContent = simulatedRisk;
-        //inner html dynamic DOM manipulation
-        vulnerabilityContainer.innerHTML = htmlVulnerabilities;
-
         // Unhide results pane, reactivate scan button
-        resultsDashboard.hidden = false;
         startScanBtn.disabled = false;
-        document.querySelector('#scanStatusIndicator').textContent = "Scan Report Finalized";
-        document.querySelector('#scanStatusIndicator').className = "badge bg-success";
+        const statusIndicator = document.querySelector('#scanStatusIndicator')
+        statusIndicator.textContent = "Scan Report Finalized";
+        statusIndicator.className = "badge bg-success";
     }, 5100);//set timeout executes after 5,100 milliseconds to make sure that all the previous have finished executing before this shows up
 });

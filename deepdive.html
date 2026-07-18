@@ -77,7 +77,18 @@
                      </form>
                   </div>
                </div>
-
+               <div class="col-md-8">
+                  <div id="resultsCard" class="card shadow-sm border-0 h-100" hidden>
+                     <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                           <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-exclamation-triangle-fill text-warning"></i> Threat Intelligence Summary</h4>
+                           <span class="badge bg-danger p-2 fs-6" id="lblRiskLevel">Critical Risk</span>
+                        </div>
+                        <div id="vulnerabilityContainer">
+                        </div> <!--this container will be filled by javascript-->
+                     </div>
+                  </div>
+               </div>
                <div id="liveConsoleSection" class="card shadow border-0 mb-4 bg-dark text-white" hidden>
                   <!-- hidden prevent the user from seeing this box before they initiate a scan -->
                   <div class="card-header bg-dark border-secondary d-flex justify-content-between align-items-center">
@@ -87,7 +98,8 @@
                   <div class="card-body">
                      <div class="progress mb-3" style="height: 6px;">
                         <!--Animated Bootstrap progress bar-->
-                        <div id="scanProgressBar" class="progress-bar bg-danger progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div><!--Javascript will gradually increase this number-->
+                        <div id="scanProgressBar" class="progress-bar bg-danger progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%">
+                        </div><!--Javascript will gradually increase this number-->
                      </div>
                      <div id="terminalLog" class="terminal-box"></div>
                   </div> <!--the terminal log will be populated by javascript-->
@@ -109,21 +121,60 @@
                         </div> <!-- the label elements are placeholders for javascrpt to find and replace-->
                      </div>
                   </div>
-
-                  <div class="col-md-8">
-                     <div class="card shadow-sm border-0 h-100">
-                        <div class="card-body p-4">
-                           <div class="d-flex justify-content-between align-items-center mb-3">
-                              <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-exclamation-triangle-fill text-warning"></i> Threat Intelligence Summary</h4>
-                              <span class="badge bg-danger p-2 fs-6" id="lblRiskLevel">Critical Risk</span>
-                           </div>
-                           <div id="vulnerabilityContainer">
-                              </div> <!--this container will be filled by javascript-->
+               </div>
+               <!--Task Manager-->
+               <section id="taskManager" class="mt-5 p-4 bg-light rounded shadow-sm">
+                     <h3 class="fw-bold"><i class="bi bi-list-check"></i> Platform </h3>
+    
+                     <!-- Task Form -->
+                     <form id="taskForm" class="row g-3 mb-4">
+                        <div class="col-md-4">
+                              <input type="text" id="taskName" class="form-control" placeholder="Task Name" required>
                         </div>
+                        <div class="col-md-4">
+                              <input type="date" id="taskDate" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                              <button type="submit" class="btn btn-success w-100">Add Task</button>
+                        </div>
+                     </form>
+                     <div class="d-flex gap-3 mb-3">
+                        <select id="filterStatus" class="form-select w-auto" onchange="updateTaskUI()">
+                           <option value="all">All Tasks</option>
+                           <option value="pending">Pending</option>
+                           <option value="completed">Completed</option>
+                        </select>
+                        <select id="sortTasks" class="form-select w-auto" onchange="updateTaskUI()">
+                           <option value="date">Sort by Date</option>
+                           <option value="name">Sort by Name</option>
+                        </select>
+                     </div>
+                     <!-- Task Summary -->
+                     <div class="d-flex gap-3 mb-3">
+                        <span class="badge bg-primary">Total: <span id="totalTasks">0</span></span>
+                        <span class="badge bg-warning text-dark">Pending: <span id="pendingTasks">0</span></span>
+                        <span class="badge bg-success">Completed: <span id="completedTasks">0</span></span>
+                     </div>
+
+                     <!-- Task List -->
+                     <table class="table">
+                        <thead>
+                              <tr>
+                                 <th>Task</th>
+                                 <th>Due Date</th>
+                                 <th>Status</th>
+                                 <th>Actions</th>
+                              </tr>
+                        </thead>
+                        <tbody id="taskTableBody"></tbody>
+                     </table>
+                  </section>
+                  <div class="card shadow-sm p-4 mt-4">
+                     <h3 class="fw-bold mb-4">Task Completion Analytics</h3>
+                     <div style="max-width: 400px; margin: auto;">
+                        <canvas id="taskChart"></canvas>
                      </div>
                   </div>
-               </div>
-
             </div>
          </div>
       </div>
@@ -152,5 +203,7 @@
       </footer>
       <script src="global.js" defer></script>
       <script src="deepdive.js" defer></script>
+      <script src="taskManager.js" defer></script>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
    </body>
 </html>

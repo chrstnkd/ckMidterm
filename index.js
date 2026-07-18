@@ -37,3 +37,9 @@ apiPlaceholder.innerHTML = `
         <strong>Privacy Tip:</strong> ${randomTip}
     </div>
 `; 
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof updateActivityFeed === 'function') {
+        updateActivityFeed();
+    }
+});
