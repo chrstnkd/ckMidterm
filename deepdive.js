@@ -13,7 +13,7 @@ const lblCapturedISP = document.querySelector('#lblCapturedISP');
 const lblRiskLevel = document.querySelector('#lblRiskLevel');
 const vulnerabilityContainer = document.querySelector('#vulnerabilityContainer');
 
-//Placeholdler defauts for userNetworkState
+//Placeholder defaults for userNetworkState
 let userNetworkState = { ip: "192.168.1.45", city: "Athens", country: "Greece", org: "Local Gateway ISP" };
 //fetch pings the live database to request location parameters. 
 fetch('https://ipapi.co/json/')

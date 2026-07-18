@@ -3,8 +3,9 @@ document.addEventListener('DOMContentLoaded', updateTaskUI);
 
 window.addSecurityTask = function(name, description, date) {
     const tasks = JSON.parse(localStorage.getItem('securityTasks') || '[]');
+    //getting from local storage and converting back to js array
     
-    // Create a specific, professional security task
+    // Create task
     const newTask = {
         id: Date.now(),
         name: `Secure: ${name}`, // Contextual naming
@@ -19,40 +20,39 @@ window.addSecurityTask = function(name, description, date) {
     updateTaskUI();
     
     alert(`Added "${newTask.name}" to your Action Item Manager.`);
-
-
 };
 
-// Add Delete function
+// Delete function
 window.deleteTask = function(id) {
     let tasks = JSON.parse(localStorage.getItem('securityTasks') || '[]');
-    tasks = tasks.filter(t => t.id !== id);
-    localStorage.setItem('securityTasks', JSON.stringify(tasks));
+    // Create a new list and skip the one that matches the ID
+    let remainingTasks = [];
+    for (let i = 0; i < tasks.length; i++) {
+        if (tasks[i].id !== id) {
+            remainingTasks.push(tasks[i]);
+        }
+    }
+    localStorage.setItem('securityTasks', JSON.stringify(remainingTasks));
     updateTaskUI();
 };
 
 // Edit function
 window.editTask = function(id) {
     let tasks = JSON.parse(localStorage.getItem('securityTasks') || '[]');
-    const task = tasks.find(t => t.id === id);
-    
-    if (task) {
-        // Prompt for new name
-        const newName = prompt("Edit Task Name:", task.name);
-        // Prompt for new description
-        const newDescription = prompt("Edit Description:", task.description || "");
-        
-        // Update only if the user didn't cancel
-        if (newName !== null) {
-            task.name = newName;
+    // Find the task in the list
+    for (let i = 0; i < tasks.length; i++) {
+        if (tasks[i].id === id) {
+            const newName = prompt("Edit Task Name:", tasks[i].name);
+            const newDescription = prompt("Edit Description:", tasks[i].description || "");
+            
+            if (newName !== null) tasks[i].name = newName;
+            if (newDescription !== null) tasks[i].description = newDescription;
+            
+            break; // Stop looking once found
         }
-        if (newDescription !== null) {
-            task.description = newDescription;
-        }
-        
-        localStorage.setItem('securityTasks', JSON.stringify(tasks));
-        updateTaskUI();
     }
+    localStorage.setItem('securityTasks', JSON.stringify(tasks));
+    updateTaskUI();
 };
 
 function updateTaskUI() {
@@ -61,26 +61,41 @@ function updateTaskUI() {
     const filterValue = document.querySelector('#filterStatus').value;
     const sortValue = document.querySelector('#sortTasks').value;
     
-    tableBody.innerHTML = '';
+    tableBody.innerHTML = ''; 
 
     // 1. Filtering
-    if (filterValue === 'pending') {
-        tasks = tasks.filter(t => !t.completed);
-    } else if (filterValue === 'completed') {
-        tasks = tasks.filter(t => t.completed);
+    let filteredTasks = [];
+    for (let i = 0; i < tasks.length; i++) {
+        const isPending = tasks[i].completed === false;
+        const isCompleted = tasks[i].completed === true;
+
+        if (filterValue === 'all') {
+            filteredTasks.push(tasks[i]);
+        } else if (filterValue === 'pending' && isPending) {
+            filteredTasks.push(tasks[i]);
+        } else if (filterValue === 'completed' && isCompleted) {
+            filteredTasks.push(tasks[i]);
+        }
     }
+    tasks = filteredTasks;
 
     // 2. Sorting
-    tasks.sort((a, b) => {
-        if (sortValue === 'name') return a.name.localeCompare(b.name);
-        return new Date(a.date) - new Date(b.date); // Sort by date
+    tasks.sort(function(a, b) {
+        if (sortValue === 'name') {
+            return a.name.localeCompare(b.name);
+        } else {
+            let dateA = new Date(a.date);
+            let dateB = new Date(b.date);
+            return dateA - dateB;
+        }
     });
 
     // 3. Render and Count
     let pending = 0;
     let completed = 0;
 
-    tasks.forEach(task => {
+    for (let i = 0; i < tasks.length; i++) {
+        let task = tasks[i];
         if (task.completed) completed++; else pending++;
         
         const row = document.createElement('tr');
@@ -95,21 +110,19 @@ function updateTaskUI() {
             </td>
         `;
         tableBody.appendChild(row);
-    });
+    }
 
-    // Update Summary
     document.querySelector('#totalTasks').textContent = tasks.length;
     document.querySelector('#pendingTasks').textContent = pending;
     document.querySelector('#completedTasks').textContent = completed;
 
     renderChart();
-
     updateActivityFeed();
 }
+
 const taskForm = document.querySelector('#taskForm');
 taskForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    
     const taskName = document.querySelector('#taskName').value;
     const taskDate = document.querySelector('#taskDate').value;
     
@@ -120,25 +133,36 @@ taskForm.addEventListener('submit', function(e) {
     taskForm.reset();
     updateTaskUI();
 });
-// This function bridges the scanner to the task list
 
+// Toggle function using standard loop
 window.toggleTask = function(id) {
     let tasks = JSON.parse(localStorage.getItem('securityTasks') || '[]');
-    const task = tasks.find(t => t.id == id);
+    let taskName = "";
 
-    tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+    for (let i = 0; i < tasks.length; i++) {
+        if (tasks[i].id === id) {
+            tasks[i].completed = !tasks[i].completed; // Flip the status
+            taskName = tasks[i].name;
+            break;
+        }
+    }
+    
     localStorage.setItem('securityTasks', JSON.stringify(tasks));
-    logActivity(`Toggled task: ${task.name}`);
+    logActivity(`Toggled task: ${taskName}`);
     updateTaskUI();
 }
+
 function renderChart() {
     const tasks = JSON.parse(localStorage.getItem('securityTasks') || '[]');
-    const pending = tasks.filter(t => !t.completed).length;
-    const completed = tasks.filter(t => t.completed).length;
+    let pending = 0;
+    let completed = 0;
+    
+    for (let i = 0; i < tasks.length; i++) {
+        if (tasks[i].completed) completed++; else pending++;
+    }
 
     const ctx = document.querySelector('#taskChart').getContext('2d');
-    
-    // Destroy previous instance if it exists to prevent overlap
+    // to make 2-dimensional chart, bridge between html and js chart.js lib. 
     if (window.myTaskChart) window.myTaskChart.destroy();
 
     window.myTaskChart = new Chart(ctx, {
@@ -147,32 +171,30 @@ function renderChart() {
             labels: ['Pending', 'Completed'],
             datasets: [{
                 data: [pending, completed],
-                backgroundColor: ['#ffc107', '#198754'] // Bootstrap warning and success colors
+                backgroundColor: ['#ffc107', '#198754']
             }]
         }
     });
 }
-// Helper to log activities
+
 function logActivity(message) {
     const logs = JSON.parse(localStorage.getItem('activityLogs') || '[]');
     const newLog = {
         timestamp: new Date().toLocaleTimeString(),
         message: message
     };
-    // Keep only the last 5 activities
     logs.unshift(newLog); 
     localStorage.setItem('activityLogs', JSON.stringify(logs.slice(0, 5)));
 }
+
 function updateActivityFeed() {
     const activityList = document.querySelector('#activityList');
-    
-    // Only proceed if the element actually exists on the current page
     if (activityList) {
         const logs = JSON.parse(localStorage.getItem('activityLogs') || '[]');
-        activityList.innerHTML = logs.map(log => `
-            <li class="list-group-item small">
-                <span class="text-muted">${log.timestamp}</span> - ${log.message}
-            </li>
-        `).join('');
+        let htmlContent = "";
+        for (let i = 0; i < logs.length; i++) {
+            htmlContent += `<li class="list-group-item small"><span class="text-muted">${logs[i].timestamp}</span> - ${logs[i].message}</li>`;
+        }
+        activityList.innerHTML = htmlContent;
     }
 }

@@ -138,6 +138,7 @@
                               <button type="submit" class="btn btn-success w-100">Add Task</button>
                         </div>
                      </form>
+                     <!--Every time a user changes a selection e.g. from All tasks to Pending, the browser triggers the updateTaskUI() js function which reads the values of filterStatus and sortTasks-->
                      <div class="d-flex gap-3 mb-3">
                         <select id="filterStatus" class="form-select w-auto" onchange="updateTaskUI()">
                            <option value="all">All Tasks</option>
